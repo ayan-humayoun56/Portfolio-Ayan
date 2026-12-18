@@ -1,0 +1,55 @@
+.section {
+  padding-block: clamp(120px, 22vh, 260px);
+  background: #fff;
+  color: #0a0a0a;
+}
+
+.quote {
+  position: relative;
+  width: min(100%, 18em);
+  margin: clamp(64px, 10vh, 112px) auto 0;
+  font-family: var(--font-inter), Inter, sans-serif;
+  font-size: clamp(2.2rem, 4.6vw, 5.4rem);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+  text-align: center;
+}
+
+.lineMask { display: block; overflow: clip; padding-bottom: .16em; margin-bottom: -.16em; }
+.line { display: block; }
+.accent { font-family: var(--font-serif-accent), Georgia, serif; font-style: italic; font-weight: 400; }
+.openingQuote { position: absolute; top: -.15em; left: -.5em; color: #d9d9d9; font-size: 1.4em; line-height: 1; }
+
+.buttonWrap { display: flex; justify-content: center; margin-top: clamp(40px, 7vh, 80px); }
+.aboutButton {
+  position: relative;
+  display: grid;
+  width: 90px;
+  height: 90px;
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50%;
+  background: #1a1a1c;
+  color: #fff;
+  text-decoration: none;
+}
+.aboutButton:focus-visible { outline: 2px solid #1a1a1c; outline-offset: 4px; }
+.buttonFill { position: absolute; inset: 0; border-radius: inherit; background: #0a0a0a; transform: scaleY(0); transform-origin: bottom; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+.aboutButton:hover .buttonFill,
+.aboutButton:focus-visible .buttonFill { transform: scaleY(1); }
+.buttonLabel { position: relative; z-index: 1; display: flex; align-items: center; gap: 5px; font-size: 14px; line-height: 1.1; text-align: center; white-space: nowrap; }
+.arrow { width: 13px; height: 13px; opacity: 0; transform: translate(-5px, 5px); transition: opacity .25s ease, transform .35s cubic-bezier(.22,1,.36,1); }
+.aboutButton:hover .arrow,
+.aboutButton:focus-visible .arrow { opacity: 1; transform: translate(0); }
+@media (max-width: 767px) {
+  .section { padding-block: clamp(120px, 18vh, 180px); }
+  .quote { width: min(100% - 12px, 18em); margin-top: 72px; font-size: clamp(2.2rem, 9vw, 3.5rem); }
+  .openingQuote { left: -.3em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buttonFill,
+  .arrow { transition-duration: .01ms; }
+}

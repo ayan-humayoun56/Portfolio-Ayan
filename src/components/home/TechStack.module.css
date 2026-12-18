@@ -1,0 +1,339 @@
+.root {
+  position: relative;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.85rem, 1.6vw, 1.25rem);
+}
+
+.label {
+  margin: 0;
+}
+
+.title {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.lineMask {
+  display: inline-block;
+  overflow: clip;
+  margin-bottom: -0.16em;
+  padding-bottom: 0.16em;
+  vertical-align: top;
+}
+
+.line {
+  display: inline-block;
+}
+
+.intro {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  line-height: 1.5;
+}
+
+.stage {
+  margin-top: clamp(40px, 6vh, 72px);
+  transform-origin: center center;
+}
+
+.pit {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: clamp(20px, 4vw, 40px);
+  overflow: clip;
+  border-radius: 28px;
+  background-color: var(--color-charcoal);
+  background-image: radial-gradient(
+    rgb(255 255 255 / 6%) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.discSlot {
+  --disc-scale: 1;
+  position: relative;
+  display: grid;
+  width: min(100%, calc(clamp(84px, 7.5vw, 124px) * var(--disc-scale)));
+  aspect-ratio: 1;
+  place-items: center;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.3s ease;
+}
+
+.discSlot:active {
+  cursor: grabbing;
+}
+
+.discSlot[data-dimmed="true"] {
+  opacity: 0.22;
+}
+
+.discFace {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 50%;
+  background-color: #26262a;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.discSlot[data-concept] .discFace {
+  border-style: dashed;
+  border-color: rgb(255 255 255 / 28%);
+}
+
+.discMark {
+  position: relative;
+  display: grid;
+  width: 46%;
+  height: 46%;
+  place-items: center;
+  color: #f5f2ea;
+  transition: color 0.25s ease;
+}
+
+.logo,
+.conceptMark,
+.monogram {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.logo,
+.conceptMark {
+  object-fit: contain;
+}
+
+.conceptMark {
+  fill: none;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  color: rgb(255 255 255 / 85%);
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(13px, 1.6vw, 18px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  transition: color 0.25s ease;
+}
+
+.logo {
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+  transition: filter 0.25s ease;
+}
+
+.discSlot:hover .discFace,
+.discSlot[data-highlight="true"] .discFace,
+.discSlot[data-selected="true"] .discFace {
+  border-color: rgb(255 255 255 / 60%);
+  background-color: #fff;
+}
+
+.discSlot:hover .logo,
+.discSlot[data-highlight="true"] .logo,
+.discSlot[data-selected="true"] .logo {
+  filter: none;
+}
+
+.discSlot:hover .discMark,
+.discSlot[data-highlight="true"] .discMark,
+.discSlot[data-selected="true"] .discMark {
+  color: #111;
+}
+
+.discSlot:hover .monogram,
+.discSlot[data-highlight="true"] .monogram,
+.discSlot[data-selected="true"] .monogram {
+  color: #111;
+}
+
+.discLabel {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background-color: var(--color-black);
+  color: #fff;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 8px)) translateY(3px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.discSlot:hover .discLabel,
+.discSlot[data-highlight="true"] .discLabel,
+.discSlot[data-selected="true"] .discLabel {
+  opacity: 1;
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: clamp(40px, 6vh, 72px);
+}
+
+.category {
+  position: relative;
+  min-width: 0;
+  padding-top: 14px;
+  transition: opacity 0.3s ease;
+}
+
+.category[data-category-dimmed="true"] {
+  opacity: 0.22;
+}
+
+.categoryRule {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgb(10 10 10 / 16%);
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.categoryTitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.category[data-category-active="true"] .categoryTitle {
+  color: var(--text-primary);
+}
+
+.categoryTitle button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.categoryTitle button:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 4px;
+}
+
+.categoryItems {
+  display: grid;
+  gap: 0;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.9;
+  list-style: none;
+}
+
+.categoryItems li {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .pit {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .legend {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .legend {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pit {
+    height: clamp(420px, 62vh, 620px);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: clamp(20px, 4vw, 40px);
+    touch-action: pan-y;
+  }
+
+  .pit[data-layout="physics"] {
+    display: block;
+    padding: 0;
+  }
+
+  .pit[data-layout="physics"] .discSlot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    width: calc(clamp(84px, 7.5vw, 124px) * var(--disc-scale));
+    height: calc(clamp(84px, 7.5vw, 124px) * var(--disc-scale));
+    will-change: transform;
+  }
+
+  .pit[data-layout="physics"] .discFace {
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discSlot,
+  .discFace,
+  .discMark,
+  .logo,
+  .monogram,
+  .discLabel,
+  .category {
+    transition-duration: 0.01ms;
+  }
+}

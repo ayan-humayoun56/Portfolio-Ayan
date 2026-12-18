@@ -1,0 +1,9 @@
+.page { min-height: 74vh; padding-top: clamp(150px, 24vh, 260px); padding-bottom: clamp(100px, 16vh, 180px); background: #fff; color: #0a0a0a; }
+.label { margin: 0; color: #6a6275; font-family: var(--font-ibm-plex-mono), monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.title { margin: clamp(32px, 7vh, 72px) 0 0; font-family: var(--font-inter), Inter, sans-serif; font-size: clamp(5rem, 14vw, 13rem); font-weight: 400; letter-spacing: -.055em; line-height: .9; }
+.message { margin: clamp(24px, 4vh, 42px) 0 0; color: #5e5d61; font-size: clamp(1.2rem, 2vw, 1.5rem); }
+.homeLink { display: inline-flex; gap: 12px; margin-top: 48px; padding-bottom: 8px; border-bottom: 1px solid rgba(10,10,10,.35); color: #0a0a0a; font-size: 1rem; text-decoration: none; }
+.homeLink:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 4px; }
+.homeLink span { transition: transform .3s ease; }
+.homeLink:hover span { transform: translate(3px,-3px); }
+@media (prefers-reduced-motion: reduce) { .homeLink span { transition-duration: .01ms; } }
