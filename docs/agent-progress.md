@@ -19,6 +19,12 @@
 - Added a gsap.ticker pointer/scroll update loop that uses elementFromPoint, one ticker read, quickTo card/strip motion, and no React state in motion code.
 - Added pointer enter/leave, keyboard focus/blur, strip activation, resize, and route-click hide behavior with effect cleanup.
 
+## Work archive — steps 4–6: filters, grid, and polish
+
+- Added data-driven single-select filters with staggered fade/translate transitions and a wrapper height tween.
+- Added list/grid switching, mobile/coarse/reduced-motion grid defaults, and a two-column editorial grid with project covers and metadata.
+- Added the GitHub archive pill, grid View disc, live project-count announcement, visible focus rings, and reduced-motion fallbacks.
+
 Git metadata is unavailable in this workspace: `.git` is an empty, read-only directory. `git status`, `git diff --stat`, branch creation, and commits cannot run here. The source changes remain reviewable in the working tree.
 
 ## Parts A and B — transitions and intro flow

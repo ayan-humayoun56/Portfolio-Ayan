@@ -8,6 +8,7 @@ import { usePageReady } from "@/components/transition/TransitionProvider";
 import { projects } from "@/content/projects";
 import { workCopy } from "@/content/work";
 import { WorkPreview } from "./WorkPreview";
+import { ProjectCover } from "./ProjectCover";
 import styles from "./WorkArchive.module.css";
 
 type Filter = "all" | "applications" | "machine-learning";
@@ -24,6 +25,7 @@ function ArrowUpRight() {
 export function WorkArchive() {
   const rootRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+  const archiveWrapperRef = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState<Filter>("all");
   const [view, setView] = useState<View>("list");
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
@@ -105,6 +107,68 @@ export function WorkArchive() {
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
+  useEffect(() => {
+    const wrapper = archiveWrapperRef.current;
+    if (!wrapper) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      const entering = Array.from(wrapper.querySelectorAll<HTMLElement>(
+        view === "grid" ? `.${styles.gridCard}` : `.${styles.rowLink}`,
+      ));
+      gsap.fromTo(
+        entering,
+        { autoAlpha: 0, y: view === "grid" ? 24 : 14 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: view === "grid" ? 0.5 : 0.45,
+          stagger: view === "grid" ? 0.06 : 0.05,
+          ease: "power3.out",
+          clearProps: "transform,willChange",
+        },
+      );
+    }, wrapper);
+    return () => ctx.revert();
+  }, [filter, view]);
+
+  useEffect(() => {
+    const cards = Array.from(rootRef.current?.querySelectorAll<HTMLElement>(`.${styles.gridCard}`) ?? []);
+    if (cards.length === 0) return;
+    if (!window.matchMedia("(pointer: fine), (prefers-reduced-motion: no-preference)").matches) return;
+
+    const cleanups: Array<() => void> = [];
+    cards.forEach((card) => {
+      const image = card.querySelector<HTMLElement>(`.${styles.gridImage}`);
+      const viewDisc = card.querySelector<HTMLElement>(`[data-grid-view]`);
+      if (!image || !viewDisc) return;
+
+      gsap.set(viewDisc, { scale: 0, xPercent: -50, yPercent: -50 });
+      const xTo = gsap.quickTo(viewDisc, "x", { duration: 0.5, ease: "power3.out" });
+      const yTo = gsap.quickTo(viewDisc, "y", { duration: 0.5, ease: "power3.out" });
+
+      const onMove = (event: PointerEvent) => {
+        const rect = image.getBoundingClientRect();
+        xTo(event.clientX - rect.left);
+        yTo(event.clientY - rect.top);
+      };
+      const show = () => gsap.to(viewDisc, { scale: 1, duration: 0.35, ease: "back.out(1.6)", overwrite: true });
+      const hide = () => gsap.to(viewDisc, { scale: 0, duration: 0.2, ease: "power2.in", overwrite: true });
+
+      image.addEventListener("pointermove", onMove);
+      image.addEventListener("pointerenter", show);
+      image.addEventListener("pointerleave", hide);
+      cleanups.push(() => {
+        image.removeEventListener("pointermove", onMove);
+        image.removeEventListener("pointerenter", show);
+        image.removeEventListener("pointerleave", hide);
+        gsap.killTweensOf(viewDisc);
+      });
+    });
+
+    return () => cleanups.forEach((cleanup) => cleanup());
+  }, [filter, view]);
+
   const counts = {
     all: projects.length,
     applications: projects.filter((project) => project.filter === "applications").length,
@@ -114,6 +178,80 @@ export function WorkArchive() {
   const visibleProjects = projects
     .filter((project) => filter === "all" || project.filter === filter)
     .sort((a, b) => Number(b.year) - Number(a.year));
+
+  const applyFilter = (nextFilter: Filter) => {
+    if (nextFilter === filter) return;
+    const wrapper = archiveWrapperRef.current;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!wrapper || reduced) {
+      setFilter(nextFilter);
+      return;
+    }
+
+    const outgoing = Array.from(wrapper.querySelectorAll<HTMLElement>(
+      view === "grid" ? `.${styles.gridCard}` : `.${styles.rowLink}`,
+    ));
+    const currentHeight = wrapper.offsetHeight;
+
+    gsap.to(outgoing, {
+      autoAlpha: 0,
+      y: -12,
+      duration: 0.25,
+      stagger: 0.03,
+      ease: "power2.in",
+      onComplete: () => {
+        gsap.set(wrapper, { height: currentHeight });
+        setFilter(nextFilter);
+        window.requestAnimationFrame(() => {
+          const nextHeight = wrapper.scrollHeight;
+          gsap.set(wrapper, { height: currentHeight });
+          gsap.to(wrapper, {
+            height: nextHeight,
+            duration: 0.4,
+            ease: "power3.inOut",
+            onComplete: () => gsap.set(wrapper, { clearProps: "height" }),
+          });
+        });
+      },
+    });
+  };
+
+  const applyView = (nextView: View) => {
+    if (nextView === view) return;
+    const wrapper = archiveWrapperRef.current;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!wrapper || reduced) {
+      setView(nextView);
+      return;
+    }
+
+    const outgoing = Array.from(wrapper.querySelectorAll<HTMLElement>(
+      view === "grid" ? `.${styles.gridCard}` : `.${styles.rowLink}`,
+    ));
+    const currentHeight = wrapper.offsetHeight;
+    gsap.to(outgoing, {
+      autoAlpha: 0,
+      y: -12,
+      duration: 0.25,
+      stagger: 0.03,
+      ease: "power2.in",
+      onComplete: () => {
+        gsap.set(wrapper, { height: currentHeight });
+        setView(nextView);
+        window.requestAnimationFrame(() => {
+          const nextHeight = wrapper.scrollHeight;
+          gsap.set(wrapper, { height: currentHeight });
+          gsap.to(wrapper, {
+            height: nextHeight,
+            duration: 0.4,
+            ease: "power3.inOut",
+            onComplete: () => gsap.set(wrapper, { clearProps: "height" }),
+          });
+        });
+      },
+    });
+  };
 
   return (
     <main ref={rootRef} className={styles.page}>
@@ -142,7 +280,7 @@ export function WorkArchive() {
                 type="button"
                 key={value}
                 aria-pressed={filter === value}
-                onClick={() => setFilter(value)}
+                onClick={() => applyFilter(value)}
               >
                 <span>{label}</span>
                 <sup>{counts[value]}</sup>
@@ -157,7 +295,7 @@ export function WorkArchive() {
               data-active={view === "list"}
               aria-label="List view"
               aria-pressed={view === "list"}
-              onClick={() => setView("list")}
+              onClick={() => applyView("list")}
             >
               <svg viewBox="0 0 28 28" aria-hidden="true">
                 <path d="M4 7H24M4 14H24M4 21H24" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -169,7 +307,7 @@ export function WorkArchive() {
               data-active={view === "grid"}
               aria-label="Grid view"
               aria-pressed={view === "grid"}
-              onClick={() => setView("grid")}
+              onClick={() => applyView("grid")}
             >
               <svg viewBox="0 0 28 28" aria-hidden="true">
                 <rect x="5" y="5" width="7" height="7" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -187,7 +325,7 @@ export function WorkArchive() {
           ))}
         </div>
 
-        <div className={styles.archiveWrapper} data-archive-reveal>
+        <div ref={archiveWrapperRef} className={styles.archiveWrapper} data-archive-reveal>
           {view === "list" ? (
             <ul
               ref={listRef}
@@ -233,9 +371,13 @@ export function WorkArchive() {
                   key={project.slug}
                 >
                   <div className={styles.gridImage} style={{ backgroundColor: project.modalColor }}>
-                    {/* ProjectCover is not used here so no extra client state is introduced in step 1. */}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={project.cover} alt="" />
+                    <ProjectCover
+                      src={project.cover}
+                      title={project.title}
+                      sizes="(min-width: 1024px) 40vw, 88vw"
+                      className={styles.gridProjectCover}
+                    />
+                    <span className={styles.gridViewDisc} data-grid-view="" aria-hidden="true">View</span>
                   </div>
                   <div className={styles.gridMeta}>
                     <span className={styles.gridTitle}>{project.title}</span>
@@ -258,6 +400,9 @@ export function WorkArchive() {
             <ArrowUpRight />
           </a>
         </div>
+        <span className={styles.liveRegion} aria-live="polite" aria-atomic="true">
+          {visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}
+        </span>
       </Container>
       {view === "list" && (
         <WorkPreview projects={visibleProjects} listRef={listRef} />
