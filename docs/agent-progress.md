@@ -1,5 +1,12 @@
 # Agent progress
 
+## Work archive — step 1: data and static shell
+
+- Added additive `year`, `context`, `stackLine`, `filter`, and `modalColor` fields to project data while preserving existing case-study fields and slugs.
+- Added `src/content/work.ts` for heading, table columns, and GitHub archive copy.
+- Replaced the `/work` placeholder with the static editorial heading, filter pills, list/grid controls, table header, data-driven project rows, and GitHub archive pill.
+- Updated `/work` metadata to the selected-project description specified for the archive.
+
 Git metadata is unavailable in this workspace: `.git` is an empty, read-only directory. `git status`, `git diff --stat`, branch creation, and commits cannot run here. The source changes remain reviewable in the working tree.
 
 ## Parts A and B — transitions and intro flow

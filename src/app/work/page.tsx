@@ -3,7 +3,8 @@ import { WorkArchive } from "@/components/work/WorkArchive";
 
 export const metadata: Metadata = {
   title: "Work — Ayan Humayoun",
-  description: "A growing archive of Ayan Humayoun's engineering projects.",
+  description:
+    "Selected projects by Ayan Humayoun: AI applications, agents and machine learning.",
 };
 
 export default function WorkRoute() {

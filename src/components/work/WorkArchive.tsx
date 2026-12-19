@@ -1,14 +1,30 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { Container } from "@/components/layout/Container";
 import { TransitionLink } from "@/components/transition/TransitionLink";
 import { usePageReady } from "@/components/transition/TransitionProvider";
+import { projects } from "@/content/projects";
+import { workCopy } from "@/content/work";
 import styles from "./WorkArchive.module.css";
+
+type Filter = "all" | "applications" | "machine-learning";
+type View = "list" | "grid";
+
+function ArrowUpRight() {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true" className={styles.arrow}>
+      <path d="M4 16 16 4M6 4h10v10" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
 
 export function WorkArchive() {
   const rootRef = useRef<HTMLElement>(null);
+  const [filter, setFilter] = useState<Filter>("all");
+  const [view, setView] = useState<View>("list");
+
   const onReady = useCallback((mode: "full" | "quick") => {
     const root = rootRef.current;
     if (!root) return;
@@ -18,9 +34,17 @@ export function WorkArchive() {
         gsap.set(targets, { autoAlpha: 1, clearProps: "all" });
         return;
       }
-      gsap.fromTo(targets,
-        { autoAlpha: mode === "quick" ? 0.4 : 0, y: 16 },
-        { autoAlpha: 1, y: 0, duration: mode === "quick" ? 0.45 : 0.7, stagger: 0.08, ease: "power3.out", clearProps: "transform,willChange" },
+      gsap.fromTo(
+        targets,
+        { autoAlpha: mode === "quick" ? 0.4 : 0, y: mode === "quick" ? 12 : 16 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: mode === "quick" ? 0.4 : 0.7,
+          stagger: mode === "quick" ? 0 : 0.06,
+          ease: "power3.out",
+          clearProps: "transform,willChange",
+        },
       );
     }, root);
     return () => ctx.revert();
@@ -28,15 +52,141 @@ export function WorkArchive() {
 
   usePageReady(onReady);
 
+  const counts = {
+    all: projects.length,
+    applications: projects.filter((project) => project.filter === "applications").length,
+    "machine-learning": projects.filter((project) => project.filter === "machine-learning").length,
+  };
+
+  const visibleProjects = projects
+    .filter((project) => filter === "all" || project.filter === filter)
+    .sort((a, b) => Number(b.year) - Number(a.year));
+
   return (
     <main ref={rootRef} className={styles.page}>
       <Container>
-        <p className={styles.label} data-archive-reveal>WORK / ARCHIVE</p>
-        <h1 className={styles.title} data-archive-reveal>Work</h1>
-        <p className={styles.message} data-archive-reveal>The full archive is coming soon.</p>
-        <TransitionLink className={styles.homeLink} href="/" label="Home" data-archive-reveal>
-          Back to Home <span aria-hidden="true">↗</span>
-        </TransitionLink>
+        <header className={styles.headingBlock}>
+          <h1 className={styles.title} data-archive-reveal>
+            <span className={styles.lineMask}>
+              <span className={styles.lineInner}>{workCopy.heading[0]}</span>
+            </span>
+            <span className={styles.lineMask}>
+              <span className={styles.lineInner}>and <em>tested.</em></span>
+            </span>
+          </h1>
+        </header>
+
+        <div className={styles.controls} data-archive-reveal>
+          <div className={styles.filters} role="group" aria-label="Filter projects">
+            {([
+              ["all", "All"],
+              ["applications", "Applications"],
+              ["machine-learning", "Machine learning"],
+            ] as const).map(([value, label]) => (
+              <button
+                className={styles.filterPill}
+                data-active={filter === value}
+                type="button"
+                key={value}
+                aria-pressed={filter === value}
+                onClick={() => setFilter(value)}
+              >
+                <span>{label}</span>
+                <sup>{counts[value]}</sup>
+              </button>
+            ))}
+          </div>
+
+          <div className={styles.viewToggles} aria-label="View options">
+            <button
+              type="button"
+              className={styles.viewButton}
+              data-active={view === "list"}
+              aria-label="List view"
+              aria-pressed={view === "list"}
+              onClick={() => setView("list")}
+            >
+              <svg viewBox="0 0 28 28" aria-hidden="true">
+                <path d="M4 7H24M4 14H24M4 21H24" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className={styles.viewButton}
+              data-active={view === "grid"}
+              aria-label="Grid view"
+              aria-pressed={view === "grid"}
+              onClick={() => setView("grid")}
+            >
+              <svg viewBox="0 0 28 28" aria-hidden="true">
+                <rect x="5" y="5" width="7" height="7" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                <rect x="16" y="5" width="7" height="7" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                <rect x="5" y="16" width="7" height="7" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                <rect x="16" y="16" width="7" height="7" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div className={styles.tableHeader} data-archive-reveal>
+          {workCopy.columns.map((column) => (
+            <span className={styles.tableLabel} key={column}>{column}</span>
+          ))}
+        </div>
+
+        <div className={styles.archiveWrapper} data-archive-reveal>
+          {view === "list" ? (
+            <ul className={styles.rows} aria-label="Projects">
+              {visibleProjects.map((project) => (
+                <li className={styles.rowItem} key={project.slug} data-work-row={project.slug}>
+                  <TransitionLink
+                    className={styles.rowLink}
+                    href={`/work/${project.slug}`}
+                    label={project.title}
+                  >
+                    <span className={styles.projectTitle}>{project.title}</span>
+                    <span className={styles.context}>{project.context}</span>
+                    <span className={styles.stack}>{project.stackLine}</span>
+                    <span className={styles.year}>{project.year}</span>
+                  </TransitionLink>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className={styles.grid}>
+              {visibleProjects.map((project) => (
+                <TransitionLink
+                  className={styles.gridCard}
+                  href={`/work/${project.slug}`}
+                  label={project.title}
+                  key={project.slug}
+                >
+                  <div className={styles.gridImage} style={{ backgroundColor: project.modalColor }}>
+                    {/* ProjectCover is not used here so no extra client state is introduced in step 1. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={project.cover} alt="" />
+                  </div>
+                  <div className={styles.gridMeta}>
+                    <span className={styles.gridTitle}>{project.title}</span>
+                    <span className={styles.gridStack}>{project.stackLine} · {project.year}</span>
+                  </div>
+                </TransitionLink>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className={styles.archiveAction} data-archive-reveal>
+          <a
+            className={styles.archivePill}
+            href={workCopy.archiveHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{workCopy.archiveLabel}</span>
+            <ArrowUpRight />
+          </a>
+        </div>
       </Container>
     </main>
   );

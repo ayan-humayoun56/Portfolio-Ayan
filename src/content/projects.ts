@@ -14,6 +14,11 @@ export type Project = {
   challenges: { title: string; text: string }[];
   links: { label: string; href: string; primary?: boolean }[];
   cover: string;
+  year: string;
+  context: string;
+  stackLine: string;
+  filter: "applications" | "machine-learning";
+  modalColor: string;
 };
 
 export const projects: Project[] = [
@@ -50,6 +55,11 @@ export const projects: Project[] = [
       { label: "GitHub", href: "https://github.com/ayan-humayoun56/docmind-ai", primary: true },
     ],
     cover: "/docmind_AI.png",
+    year: "2026",
+    context: "Course project",
+    stackLine: "RAG · Python · Gemini",
+    filter: "applications",
+    modalColor: "#1A1A1C",
   },
   {
     slug: "sprintzero",
@@ -84,6 +94,11 @@ export const projects: Project[] = [
       { label: "Demo video", href: "https://youtu.be/i08lSN-7CpY" },
     ],
     cover: "/sprint_zero.png",
+    year: "2026",
+    context: "Hackathon",
+    stackLine: "Agents · Google Cloud",
+    filter: "applications",
+    modalColor: "#26262A",
   },
   {
     slug: "colony-one",
@@ -118,6 +133,11 @@ export const projects: Project[] = [
       { label: "GitHub", href: "https://github.com/ayan-humayoun56/colony-one-neural-network", primary: true },
     ],
     cover: "/colony_one.png",
+    year: "2026",
+    context: "Coding contest",
+    stackLine: "PyTorch · MCTS · ONNX",
+    filter: "machine-learning",
+    modalColor: "#333338",
   },
 ];
 
