@@ -44,6 +44,12 @@
 
 - Kept five configurable diamond positions and independent spin wrappers in NameArt.
 - Added first-entry ScrollTrigger choreography for masks, CTA hint, links, Urdu name wipe/skew, diamonds, bottom credits, and a scrubbed inner parallax.
+
+## Footer redesign — step 4: interactions
+
+- Added one footer pointermove listener with gsap.quickTo name shear, name position, cursor glow, and diamond parallax/repel motion.
+- Added a guarded diamond burst for pointerdown/tap and a one-tap name scale response.
+- Added IntersectionObserver, tab-hidden, resize, and route-unmount cleanup for footer interactions.
 - Retimed the normal route transition cover, label, hold, reveal, and new-page intro constants.
 - Audit findings:
   - `src/lib/smoothScroll.tsx`: Lenis owns one GSAP ticker callback and cleans it up with the provider. Keep this provider mounted and avoid adding a second Lenis instance.

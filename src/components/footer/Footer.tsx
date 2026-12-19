@@ -189,6 +189,176 @@ export function Footer() {
     };
   }, [variant]);
 
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || variant !== "full") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    const nameBox = root.querySelector<HTMLElement>(`.${styles.nameBox}`);
+    const name = root.querySelector<HTMLElement>(`.${styles.nameArt}`);
+    const glow = root.querySelector<HTMLElement>(`[data-footer-glow]`);
+    const diamonds = Array.from(root.querySelectorAll<HTMLElement>(`.${styles.diamondPosition}`));
+    if (!nameBox || !name) return;
+
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    let removePointer = () => {};
+    let removeTouch = () => {};
+
+    const burst = () => {
+      if (burstRunning) return;
+      burstRunning = true;
+      const rect = nameBox.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      diamonds.forEach((diamond) => {
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 60 + Math.random() * 80;
+        gsap.to(diamond, {
+          x: Math.cos(angle) * distance,
+          y: Math.sin(angle) * distance,
+          duration: 0.45,
+          ease: "power3.out",
+          overwrite: true,
+        });
+      });
+      gsap.timeline({
+        onComplete: () => {
+          diamonds.forEach((diamond) => gsap.to(diamond, { x: 0, y: 0, duration: 0.1 }));
+          burstRunning = false;
+        },
+      })
+        .to(name, { scale: 0.985, duration: 0.18, ease: "power2.out" })
+        .to(name, { scale: 1, duration: 0.32, ease: "back.out(1.6)" });
+
+      window.setTimeout(() => {
+        diamonds.forEach((diamond) => {
+          gsap.to(diamond, { x: 0, y: 0, duration: 1.2, ease: "elastic.out(1, 0.4)", overwrite: true });
+        });
+      }, 300);
+      void cx;
+      void cy;
+    };
+
+    let burstRunning = false;
+    const onNamePointerDown = (event: PointerEvent) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      burst();
+    };
+    nameBox.addEventListener("pointerdown", onNamePointerDown);
+    removeTouch = () => nameBox.removeEventListener("pointerdown", onNamePointerDown);
+
+    if (!finePointer) {
+      return () => removeTouch();
+    }
+
+    let inView = false;
+    let visible = true;
+    let pointerX = 0;
+    let pointerY = 0;
+    let cachedCenters: Array<{ x: number; y: number }> = [];
+
+    const refreshCenters = () => {
+      cachedCenters = diamonds.map((diamond) => {
+        const rect = diamond.getBoundingClientRect();
+        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+      });
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      inView = entries[0]?.isIntersecting ?? false;
+    });
+    observer.observe(root);
+
+    const onVisibility = () => {
+      visible = !document.hidden;
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    gsap.set(name, { x: 0, y: 0, transformOrigin: "center" });
+    if (glow) gsap.set(glow, { xPercent: -50, yPercent: -50 });
+
+    const skewTo = gsap.quickTo(name, "skewY", { duration: 0.8, ease: "power3.out" });
+    const nameXTo = gsap.quickTo(name, "x", { duration: 0.8, ease: "power3.out" });
+    const glowXTo = glow ? gsap.quickTo(glow, "x", { duration: 0.9, ease: "power3.out" }) : null;
+    const glowYTo = glow ? gsap.quickTo(glow, "y", { duration: 0.9, ease: "power3.out" }) : null;
+    const diamondMotion = diamonds.map((diamond) => {
+      const depth = Number(diamond.dataset.diamondDepth || "1");
+      return {
+        depth,
+        xTo: gsap.quickTo(diamond, "x", { duration: 0.7, ease: "power3.out" }),
+        yTo: gsap.quickTo(diamond, "y", { duration: 0.7, ease: "power3.out" }),
+      };
+    });
+
+    const onEnter = () => {
+      refreshCenters();
+      if (glow) gsap.to(glow, { autoAlpha: 1, duration: 0.35 });
+    };
+    const onLeave = () => {
+      skewTo(-10);
+      nameXTo(0);
+      if (glow) gsap.to(glow, { autoAlpha: 0, duration: 0.35 });
+      diamondMotion.forEach((motion) => {
+        motion.xTo(0);
+        motion.yTo(0);
+      });
+    };
+    const onMove = (event: PointerEvent) => {
+      if (!inView || !visible) return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      const rect = root.getBoundingClientRect();
+      const normX = gsap.utils.clamp(-1, 1, ((pointerX - rect.left) / rect.width) * 2 - 1);
+      const normY = gsap.utils.clamp(-1, 1, ((pointerY - rect.top) / rect.height) * 2 - 1);
+
+      skewTo(-10 + normX * 1.2);
+      nameXTo(normX * -10);
+      if (glowXTo && glowYTo) {
+        glowXTo(pointerX - rect.left - rect.width / 2);
+        glowYTo(pointerY - rect.top - rect.height / 2);
+      }
+
+      diamondMotion.forEach((motion, index) => {
+        let dx = normX * -18 * motion.depth;
+        let dy = normY * -18 * motion.depth;
+        const center = cachedCenters[index];
+        if (center) {
+          const repelDx = pointerX - center.x;
+          const repelDy = pointerY - center.y;
+          const distance = Math.hypot(repelDx, repelDy);
+          if (distance < 120 && distance > 0) {
+            const falloff = 1 - distance / 120;
+            dx += (-repelDx / distance) * 26 * falloff;
+            dy += (-repelDy / distance) * 26 * falloff;
+          }
+        }
+        motion.xTo(dx);
+        motion.yTo(dy);
+      });
+    };
+
+    root.addEventListener("pointerenter", onEnter);
+    root.addEventListener("pointerleave", onLeave);
+    root.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("resize", refreshCenters);
+    removePointer = () => {
+      root.removeEventListener("pointerenter", onEnter);
+      root.removeEventListener("pointerleave", onLeave);
+      root.removeEventListener("pointermove", onMove);
+      window.removeEventListener("resize", refreshCenters);
+      document.removeEventListener("visibilitychange", onVisibility);
+      observer.disconnect();
+      gsap.killTweensOf([name, glow, ...diamonds].filter(Boolean));
+    };
+
+    return () => {
+      removePointer();
+      removeTouch();
+    };
+  }, [variant]);
+
   const copyEmail = useCallback(async (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
