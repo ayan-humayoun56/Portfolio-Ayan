@@ -14,13 +14,24 @@ export function getIntroGate() {
 }
 
 const FRAMES = [
-  { tag: "PYTHON", seconds: .34 },
-  { tag: "C++", seconds: .28 },
-  { tag: "POSTGRESQL", seconds: .24 },
-  { tag: "FASTAPI", seconds: .21 },
-  { tag: "LANGCHAIN", seconds: .19 },
-  { tag: "PROMPT", seconds: .17 },
+  { tag: "PYTHON", seconds: 0.22 },
+  { tag: "C++", seconds: 0.18 },
+  { tag: "POSTGRESQL", seconds: 0.15 },
+  { tag: "FASTAPI", seconds: 0.13 },
+  { tag: "LANGCHAIN", seconds: 0.12 },
+  { tag: "PROMPT", seconds: 0.11 },
 ] as const;
+
+const PACE = {
+  blankGap: 0.08,
+  responseReveal: 0.45,
+  responseStagger: 0.02,
+  hold: 0.25,
+  textExit: 0.25,
+  lift: 0.8,
+  heroIntroOffset: 0.25,
+  dot: 0.3,
+} as const;
 
 function Snippet({ index }: { index: number }) {
   if (index === 0) return <><b>print</b><i>(</i><s>&quot;Hello&quot;</s><i>)</i></>;
@@ -146,7 +157,7 @@ export function Preloader() {
       }
 
       timeline.to(grid, { opacity: 1, duration: .5, ease: "power2.out" }, 0);
-      timeline.to(dot, { scale: 1, duration: .4, ease: "back.out(2)" }, 0);
+      timeline.to(dot, { scale: 1, duration: PACE.dot, ease: "back.out(2)" }, 0);
       let time = .25;
       FRAMES.forEach((frame, index) => {
         const element = frameEls[index];
@@ -159,14 +170,14 @@ export function Preloader() {
 
       const blankStart = time;
       const promptFrame = frameEls[FRAMES.length - 1];
-      if (promptFrame) timeline.to(promptFrame, { autoAlpha: 0, duration: .12, ease: "power2.out" }, blankStart);
+      if (promptFrame) timeline.to(promptFrame, { autoAlpha: 0, duration: PACE.blankGap, ease: "power2.out" }, blankStart);
       if (caret) timeline.to(caret, { autoAlpha: 1, duration: .01 }, blankStart);
-      const responseStart = blankStart + .12;
+      const responseStart = blankStart + PACE.blankGap;
       if (caret) timeline.to(caret, { autoAlpha: 0, duration: .01 }, responseStart);
       timeline.set(response, { autoAlpha: 1 }, responseStart);
       timeline.set(responseChars, { yPercent: 110, autoAlpha: 1 }, responseStart);
-      const charDuration = .6;
-      const charStagger = .03;
+      const charDuration = PACE.responseReveal;
+      const charStagger = PACE.responseStagger;
       timeline.to(responseChars, { yPercent: 0, duration: charDuration, stagger: charStagger, ease: "power4.out" }, responseStart);
       const responseEnd = responseStart + charDuration + charStagger * Math.max(0, responseChars.length - 1);
       timeline.addLabel("hold", responseEnd);
@@ -178,7 +189,7 @@ export function Preloader() {
           Promise.allSettled([document.fonts.ready, portraitReady]),
           new Promise<void>((resolve) => { capTimer = window.setTimeout(resolve, 4000); }),
         ]);
-        const minimumHold = new Promise<void>((resolve) => window.setTimeout(resolve, 450));
+        const minimumHold = new Promise<void>((resolve) => window.setTimeout(resolve, PACE.hold * 1000));
         void Promise.all([cappedReadiness, minimumHold]).then(() => {
           window.clearTimeout(capTimer);
           if (!completed) timeline.play();
@@ -187,14 +198,14 @@ export function Preloader() {
 
       timeline.to(progress, { value: 100, duration: .15, ease: "none", onUpdate: paintProgress }, "hold");
       const exitStart = responseEnd + .15;
-      timeline.to(responseText, { yPercent: -110, autoAlpha: 0, duration: .35, ease: "power3.in" }, exitStart);
-      timeline.to([dot, topMeta, bottomMeta, responseTag], { autoAlpha: 0, duration: .35 }, exitStart);
+      timeline.to(responseText, { yPercent: -110, autoAlpha: 0, duration: PACE.textExit, ease: "power3.in" }, exitStart);
+      timeline.to([dot, topMeta, bottomMeta, responseTag], { autoAlpha: 0, duration: PACE.textExit }, exitStart);
       const capHeight = Math.max(80, window.innerHeight * .14);
       const liftDistance = window.innerHeight + capHeight;
       timeline.call(() => { root.style.willChange = "transform"; }, [], exitStart);
-      timeline.to(root, { y: -liftDistance, duration: 1, ease: "power3.inOut" }, exitStart);
-      timeline.to(capPath, { attr: { d: BOT_CURVED }, duration: .8, ease: "power3.inOut" }, exitStart);
-      timeline.call(() => resolveGate("first"), [], exitStart + .35);
+      timeline.to(root, { y: -liftDistance, duration: PACE.lift, ease: "power3.inOut" }, exitStart);
+      timeline.to(capPath, { attr: { d: BOT_CURVED }, duration: PACE.lift, ease: "power3.inOut" }, exitStart);
+      timeline.call(() => resolveGate("first"), [], exitStart + PACE.heroIntroOffset);
       timeline.play(0);
     }, root);
 

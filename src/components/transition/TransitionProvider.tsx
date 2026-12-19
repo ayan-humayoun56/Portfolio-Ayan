@@ -59,6 +59,15 @@ const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(r
 const raf = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 const raf2 = async () => { await raf(); await raf(); };
 
+const PACE = {
+  cover: 0.6,
+  label: 0.45,
+  labelStart: 0.3,
+  hold: 0.1,
+  reveal: 0.7,
+  newPageIntro: 0.25,
+} as const;
+
 export function TransitionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -219,13 +228,13 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       }
 
       await gsap.timeline({ defaults: { ease: "power3.inOut" } })
-        .to(dim, { opacity: 0.45, duration: 0.8 }, 0)
-        .to(wrap, { y: 0, duration: 0.8 }, 0)
-        .to(top, { attr: { d: TOP_FLAT }, duration: 0.8 }, 0)
-        .to(dot, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 0.45)
-        .to(pageLabel, { yPercent: 0, duration: 0.6, ease: "power4.out" }, 0.5)
+        .to(dim, { opacity: 0.45, duration: PACE.cover }, 0)
+        .to(wrap, { y: 0, duration: PACE.cover }, 0)
+        .to(top, { attr: { d: TOP_FLAT }, duration: PACE.cover }, 0)
+        .to(dot, { scale: 1, duration: 0.35, ease: "back.out(2)" }, PACE.labelStart)
+        .to(pageLabel, { yPercent: 0, duration: PACE.label, ease: "power4.out" }, PACE.labelStart)
         .then();
-      await sleep(150);
+      await sleep(PACE.hold * 1000);
 
       const mounted = new Promise<void>((resolve) => { pendingResolveRef.current = resolve; });
       router.push(href);
@@ -238,10 +247,10 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
 
       await gsap.timeline({ defaults: { ease: "power3.inOut" } })
         .to([pageLabel, dot], { autoAlpha: 0, y: -20, duration: 0.3 }, 0)
-        .to(bottom, { attr: { d: BOT_CURVED }, duration: 0.9 }, 0)
-        .to(wrap, { y: () => -window.innerHeight * 1.15, duration: 0.9 }, 0.1)
-        .to(dim, { opacity: 0, duration: 0.8 }, 0.1)
-        .call(() => emitPageReady("full"), [], 0.35)
+        .to(bottom, { attr: { d: BOT_CURVED }, duration: PACE.reveal }, 0)
+        .to(wrap, { y: () => -window.innerHeight * 1.15, duration: PACE.reveal }, 0)
+        .to(dim, { opacity: 0, duration: PACE.reveal }, 0)
+        .call(() => emitPageReady("full"), [], PACE.newPageIntro)
         .then();
       if (url.hash) {
         lenis?.scrollTo(url.hash, { offset: 0 });

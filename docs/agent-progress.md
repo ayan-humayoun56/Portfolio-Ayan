@@ -25,6 +25,19 @@
 - Added list/grid switching, mobile/coarse/reduced-motion grid defaults, and a two-column editorial grid with project covers and metadata.
 - Added the GitHub archive pill, grid View disc, live project-count announcement, visible focus rings, and reduced-motion fallbacks.
 
+## Work archive — step 7: pace pass and audit
+
+- Retimed the preloader code-frame holds, blank gap, response reveal, hold, exit, lift, dot, and hero intro offset to the supplied values.
+- Retimed the normal route transition cover, label, hold, reveal, and new-page intro constants.
+- Audit findings:
+  - `src/lib/smoothScroll.tsx`: Lenis owns one GSAP ticker callback and cleans it up with the provider. Keep this provider mounted and avoid adding a second Lenis instance.
+  - `src/components/footer/Footer.tsx`: per-character and string motion is scoped to one footer context and unmount cleanup. Character ScrollTriggers are small, but route remount should continue to be checked through `ScrollTrigger.getAll().length`.
+  - `src/components/effects/PigmentField.tsx`: the Home canvas animation frame should pause while off-screen or hidden. If production profiling shows frame work outside Home, add an existing-viewport IntersectionObserver pause without changing the hero composition.
+  - `src/components/about/AboutShell.tsx`: large About GSAP contexts and many timeline ScrollTriggers are route-scoped and revert on unmount, but route stress testing should confirm there are no retained triggers.
+  - `src/components/home/SelectedWork.tsx` and `src/components/work/WorkPreview.tsx`: pointer previews use fixed or ticker-driven quickTo motion. Ensure card and ticker listeners are removed on route/unmount.
+  - `public/*.png`: project covers are large source PNG files; keep/convert to optimized WebP with explicit Next image sizes if production profiling shows decode or transfer cost.
+  - No production Chrome Performance capture was available in this environment, so no concrete >50ms task result is claimed.
+
 Git metadata is unavailable in this workspace: `.git` is an empty, read-only directory. `git status`, `git diff --stat`, branch creation, and commits cannot run here. The source changes remain reviewable in the working tree.
 
 ## Parts A and B — transitions and intro flow
