@@ -1,0 +1,61 @@
+.preview {
+  --wp-size: clamp(300px, 24.7vw, 520px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: var(--wp-size);
+  height: var(--wp-size);
+  overflow: clip;
+  border-radius: 0;
+  pointer-events: none;
+  contain: layout paint;
+  will-change: transform;
+  opacity: 0;
+  transform: scale(0);
+}
+
+.strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--wp-count) * 100%);
+  will-change: transform;
+}
+
+.slide {
+  display: grid;
+  height: calc(100% / var(--wp-count));
+  place-items: center;
+}
+
+.slideCover {
+  width: 85%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.view {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: clamp(80px, 5vw, 96px);
+  height: clamp(80px, 5vw, 96px);
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-charcoal);
+  font-family: var(--font-inter), Inter, sans-serif;
+  font-size: 16px;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+@media (max-width: 1023px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .preview {
+    display: none;
+  }
+}

@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { Container } from "@/components/layout/Container";
 import { TransitionLink } from "@/components/transition/TransitionLink";
 import { usePageReady } from "@/components/transition/TransitionProvider";
 import { projects } from "@/content/projects";
 import { workCopy } from "@/content/work";
+import { WorkPreview } from "./WorkPreview";
 import styles from "./WorkArchive.module.css";
 
 type Filter = "all" | "applications" | "machine-learning";
@@ -22,6 +23,7 @@ function ArrowUpRight() {
 
 export function WorkArchive() {
   const rootRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const [filter, setFilter] = useState<Filter>("all");
   const [view, setView] = useState<View>("list");
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
@@ -94,6 +96,14 @@ export function WorkArchive() {
   }, []);
 
   usePageReady(onReady);
+
+  useEffect(() => {
+    const useGrid =
+      window.matchMedia("(max-width: 1023px), (pointer: coarse), (prefers-reduced-motion: reduce)").matches;
+    if (!useGrid) return;
+    const frame = window.requestAnimationFrame(() => setView("grid"));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   const counts = {
     all: projects.length,
@@ -180,6 +190,7 @@ export function WorkArchive() {
         <div className={styles.archiveWrapper} data-archive-reveal>
           {view === "list" ? (
             <ul
+              ref={listRef}
               className={styles.rows}
               aria-label="Projects"
               onPointerLeave={() => setActiveSlug(null)}
@@ -248,6 +259,9 @@ export function WorkArchive() {
           </a>
         </div>
       </Container>
+      {view === "list" && (
+        <WorkPreview projects={visibleProjects} listRef={listRef} />
+      )}
     </main>
   );
 }

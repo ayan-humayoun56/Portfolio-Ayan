@@ -13,6 +13,12 @@
 - Added the full and quick page-introduction timelines: masked heading lines, controls rise, table reveal, rule draws, row stagger, and archive-pill entrance.
 - Kept reduced-motion visitors in a static, immediately readable state.
 
+## Work archive — step 3: preview card
+
+- Added an isolated fixed WorkPreview card with a vertical project-image strip and centered View disc.
+- Added a gsap.ticker pointer/scroll update loop that uses elementFromPoint, one ticker read, quickTo card/strip motion, and no React state in motion code.
+- Added pointer enter/leave, keyboard focus/blur, strip activation, resize, and route-click hide behavior with effect cleanup.
+
 Git metadata is unavailable in this workspace: `.git` is an empty, read-only directory. `git status`, `git diff --stat`, branch creation, and commits cannot run here. The source changes remain reviewable in the working tree.
 
 ## Parts A and B — transitions and intro flow

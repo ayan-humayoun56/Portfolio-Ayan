@@ -217,25 +217,30 @@
 
 .rowItem:hover .rowLink,
 .rowItem:focus-within .rowLink,
-.rowItem[data-active="true"] .rowLink {
+.rowItem[data-active="true"] .rowLink,
+.rowItem[data-preview-active="true"] .rowLink {
   color: rgba(26, 26, 28, 0.35);
 }
 
 .rowItem:hover .projectTitle,
 .rowItem:focus-within .projectTitle,
-.rowItem[data-active="true"] .projectTitle {
+.rowItem[data-active="true"] .projectTitle,
+.rowItem[data-preview-active="true"] .projectTitle {
   transform: translateX(-14px);
 }
 
 .rowItem:hover .context,
 .rowItem:focus-within .context,
 .rowItem[data-active="true"] .context,
+.rowItem[data-preview-active="true"] .context,
 .rowItem:hover .stack,
 .rowItem:focus-within .stack,
 .rowItem[data-active="true"] .stack,
+.rowItem[data-preview-active="true"] .stack,
 .rowItem:hover .year,
 .rowItem:focus-within .year,
-.rowItem[data-active="true"] .year {
+.rowItem[data-active="true"] .year,
+.rowItem[data-preview-active="true"] .year {
   transform: translateX(14px);
 }
 
