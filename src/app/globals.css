@@ -797,7 +797,7 @@ body {
   height: 10px;
   margin-top: -5px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--accent);
   transform: scale(0);
 }
 .preloader-code-stack {
@@ -1257,7 +1257,7 @@ main#main {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--accent);
   flex-shrink: 0;
 }
 .tx-label-mask { overflow: clip; display: inline-block; }

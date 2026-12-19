@@ -50,6 +50,12 @@
 - Added one footer pointermove listener with gsap.quickTo name shear, name position, cursor glow, and diamond parallax/repel motion.
 - Added a guarded diamond burst for pointerdown/tap and a one-tap name scale response.
 - Added IntersectionObserver, tab-hidden, resize, and route-unmount cleanup for footer interactions.
+
+## Footer redesign — steps 5–6: polish and accent
+
+- Added mobile stacked and 2-column footer layouts, visible link/CTA focus rings, live Karachi time, and reduced-motion fallbacks.
+- Applied the red accent only to the full footer, selection, availability/pulse dots, preloader and transition dots, and preview View discs.
+- Noto Kufi Arabic was selected from the requested open-licensed weight range. Google Fonts metadata returned 500 and 900 static faces; cmap-level fontTools verification was unavailable locally.
 - Retimed the normal route transition cover, label, hold, reveal, and new-page intro constants.
 - Audit findings:
   - `src/lib/smoothScroll.tsx`: Lenis owns one GSAP ticker callback and cleans it up with the provider. Keep this provider mounted and avoid adding a second Lenis instance.
