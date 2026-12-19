@@ -39,6 +39,11 @@
 - Replaced the full footer markup with the static top blocks, links row, fitted Urdu name box, and three-column credit row.
 - Kept the `/contact` slim footer on its existing markup and composition.
 - Added a Noto Kufi Arabic NameArt component and canvas/ResizeObserver fit hook.
+
+## Footer redesign — step 3: diamonds and entrance
+
+- Kept five configurable diamond positions and independent spin wrappers in NameArt.
+- Added first-entry ScrollTrigger choreography for masks, CTA hint, links, Urdu name wipe/skew, diamonds, bottom credits, and a scrubbed inner parallax.
 - Retimed the normal route transition cover, label, hold, reveal, and new-page intro constants.
 - Audit findings:
   - `src/lib/smoothScroll.tsx`: Lenis owns one GSAP ticker callback and cleans it up with the provider. Keep this provider mounted and avoid adding a second Lenis instance.

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TransitionLink } from "@/components/transition/TransitionLink";
@@ -78,6 +78,116 @@ export function Footer() {
     const interval = window.setInterval(update, 30000);
     return () => window.clearInterval(interval);
   }, []);
+
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root || variant !== "full") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const inner = root.querySelector<HTMLElement>(`[data-footer-inner]`);
+    const name = root.querySelector<HTMLElement>(`.${styles.nameArt}`);
+    const diamonds = root.querySelectorAll<HTMLElement>(`.${styles.diamondPosition}`);
+    const leftLines = root.querySelectorAll<HTMLElement>(`.${styles.leftLines} .${styles.topLineMask} > span`);
+    const ctaLines = root.querySelectorAll<HTMLElement>(`.${styles.ctaLines} .${styles.ctaLineMask} > span`);
+    const hint = root.querySelector<HTMLElement>(`.${styles.ctaHint}`);
+    const links = root.querySelectorAll<HTMLElement>(`.${styles.linkItem}`);
+    const bottom = root.querySelector<HTMLElement>(`[data-footer-bottom]`);
+
+    const ctx = gsap.context(() => {
+      if (reduced) {
+        gsap.set([leftLines, ctaLines, hint, links, bottom, diamonds, name].filter(Boolean), {
+          clearProps: "all",
+        });
+        gsap.set(name, { clipPath: "inset(0 0 0 0)", skewY: -10, yPercent: 0 });
+        gsap.set(diamonds, { scale: 1 });
+        return;
+      }
+
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: root,
+          start: "top 70%",
+          once: true,
+        },
+      });
+      timeline.fromTo(
+        leftLines,
+        { yPercent: 110 },
+        { yPercent: 0, duration: 0.8, stagger: 0.08, ease: "power4.out" },
+        0,
+      );
+      timeline.fromTo(
+        ctaLines,
+        { yPercent: 110 },
+        { yPercent: 0, duration: 0.8, stagger: 0.08, ease: "power4.out" },
+        0,
+      );
+      timeline.fromTo(
+        hint,
+        { autoAlpha: 0 },
+        { autoAlpha: 1, duration: 0.45, ease: "power2.out" },
+        0.3,
+      );
+      timeline.fromTo(
+        links,
+        { autoAlpha: 0, y: 14 },
+        { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.06, ease: "power3.out", clearProps: "transform" },
+        0.2,
+      );
+      if (name) {
+        timeline.fromTo(
+          name,
+          {
+            clipPath: "inset(0 0 0 100%)",
+            skewY: -16,
+            yPercent: 8,
+          },
+          {
+            clipPath: "inset(0 0 0 0)",
+            skewY: -10,
+            yPercent: 0,
+            duration: 1.1,
+            ease: "power4.out",
+          },
+          0.25,
+        );
+      }
+      timeline.fromTo(
+        diamonds,
+        { scale: 0 },
+        { scale: 1, duration: 0.55, stagger: 0.08, ease: "back.out(2)", clearProps: "transform" },
+        0.91,
+      );
+      timeline.fromTo(
+        bottom,
+        { autoAlpha: 0, y: 10 },
+        { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.08, ease: "power3.out", clearProps: "transform" },
+        0.9,
+      );
+
+      if (inner) {
+        gsap.fromTo(
+          inner,
+          { yPercent: -10 },
+          {
+            yPercent: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root,
+              start: "top bottom",
+              end: "top top",
+              scrub: true,
+            },
+          },
+        );
+      }
+    }, root);
+
+    const refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => {
+      window.cancelAnimationFrame(refreshFrame);
+      ctx.revert();
+    };
+  }, [variant]);
 
   const copyEmail = useCallback(async (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
