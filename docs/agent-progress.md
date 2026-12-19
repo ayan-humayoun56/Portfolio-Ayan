@@ -28,6 +28,17 @@
 ## Work archive — step 7: pace pass and audit
 
 - Retimed the preloader code-frame holds, blank gap, response reveal, hold, exit, lift, dot, and hero intro offset to the supplied values.
+
+## Footer redesign — step 1: accent
+
+- Added the additive `--accent: #FF3B1F` and `--accent-contrast: #0A0A0A` tokens and moved selection to the red/black pairing.
+
+## Footer redesign — step 2: static full footer
+
+- Added additive footer content fields, including the Urdu name/credit, left and CTA copy, live-time metadata, and an empty resume placeholder.
+- Replaced the full footer markup with the static top blocks, links row, fitted Urdu name box, and three-column credit row.
+- Kept the `/contact` slim footer on its existing markup and composition.
+- Added a Noto Kufi Arabic NameArt component and canvas/ResizeObserver fit hook.
 - Retimed the normal route transition cover, label, hold, reveal, and new-page intro constants.
 - Audit findings:
   - `src/lib/smoothScroll.tsx`: Lenis owns one GSAP ticker callback and cleans it up with the provider. Keep this provider mounted and avoid adding a second Lenis instance.
