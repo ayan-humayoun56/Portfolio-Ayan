@@ -117,8 +117,8 @@
   height: 92px;
   place-items: center;
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: #fff;
+  color: #0a0a0a;
   font-family: var(--font-inter), Inter, sans-serif;
   font-size: 14px;
   transform: translate(-50%, -50%) scale(0);

@@ -2,6 +2,31 @@
 
 ## Current milestone
 
+About page reference-driven redesign. **Implemented and verified. Awaiting review before any further milestone.**
+
+## About page reference-driven redesign
+
+- Replaced the About composition with the Dennis Snellenberg reference structure: large upper-left editorial headline, long horizontal divider, circular computational mark, asymmetric introduction and portrait.
+- Updated the About copy to the requested identity and introduction text.
+- Replaced the pinned journey stages with three large numbered editorial rows for Computer Science, Software Engineering and Artificial Intelligence.
+- Rebuilt the toolkit as four separated categories with the requested language, AI, backend and infrastructure technologies.
+- Reused the existing portrait asset in a monochrome, clip-reveal portrait composition.
+- Added restrained GSAP entrance, scroll reveal, circular object magnetic interaction, portrait reveal and toolkit/journey hover behavior.
+- Preserved the existing navigation, menu overlay, route transitions, Lenis integration, progress rail and footer.
+- Updated the full footer ending to "Have something worth building?" with the requested supporting text and existing contact CTA.
+- Removed the obsolete About pinned journey markup and system diagram composition while keeping the same route and shared infrastructure.
+
+### Verification
+
+- `pnpm typecheck` passed.
+- `pnpm lint` passed.
+- `pnpm build` passed; `/about` prerendered successfully.
+- Production server verified at `http://127.0.0.1:3100/about`.
+- Headless Chrome captures produced at 1440×900, 1280×800, 1024×768, 768×1024, 390×844 and 360×800.
+- Settled 1440×900, 1280×800 and 390×844 captures were visually reviewed for headline, divider, circular mark, navigation and initial column composition.
+
+## Previous milestone
+
 About page restructuring and redesign. **Implemented and verified. Awaiting review before any further milestone.**
 
 ## About page restructuring and redesign

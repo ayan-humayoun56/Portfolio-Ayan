@@ -1,45 +1,34 @@
 export const aboutIntro = {
   eyebrow: "01 / ABOUT",
-  headline: ["Beyond", "the code."],
+  headline: ["Building intelligent software", "for the real world."],
   paragraphs: [
     "I'm Ayan Humayoun, a Computer Science student and AI Engineer based in Karachi, Pakistan.",
-    "I work across artificial intelligence and software engineering, with a particular interest in turning complex ideas into practical, reliable software.",
-    "My focus is on building intelligent applications, working with large language models, designing backend systems and understanding the engineering decisions that make software dependable.",
-    "I enjoy working across the entire process, from understanding a problem and designing its architecture to implementing, testing and refining the final system.",
+    "I work across artificial intelligence and software engineering, building intelligent applications and the systems that make them useful in the real world.",
+    "I'm particularly interested in large language models, backend engineering, retrieval systems and the architecture behind reliable software.",
   ],
-  closing: "I care about building software that works beyond the demo.",
-  visualCaption: "A model becomes useful inside the system built around it.",
+  closing: "Always learning. Always building.",
+  visualCaption: "Ayan Humayoun / Karachi, Pakistan",
 } as const;
 
 export const aboutJourney = {
   eyebrow: "02 / THE JOURNEY",
-  headline: "It started with curiosity.",
-  paragraphs: [
-    "My journey into technology developed through an interest in understanding how things work and how problems can be solved through code.",
-    "Studying Computer Science at the University of Karachi gave that curiosity a foundation. As I explored programming, algorithms and software development, I became increasingly interested in the systems behind the applications we use every day.",
-    "Over time, my interests expanded toward artificial intelligence.",
-    "I became fascinated not only by what language models could do, but by the engineering required to make them useful: connecting models to data, designing retrieval systems, building APIs and evaluating how reliably an application performs.",
-    "That curiosity gradually brought together two areas I enjoy working in: software engineering and artificial intelligence.",
-    "Today, I continue learning by building projects, experimenting with new approaches and strengthening my understanding of the systems behind the software.",
-  ],
+  headline: "One curiosity. Three directions.",
+  paragraphs: [],
   stages: [
     {
       name: "Computer Science",
-      note: "Programming, problem solving and understanding how software works.",
       support:
-        "Studying Computer Science at the University of Karachi gave that curiosity a foundation.",
+        "Studying Computer Science at the University of Karachi gave me the foundation to understand programming, algorithms and the principles behind the software we use.",
     },
     {
       name: "Software Engineering",
-      note: "Designing, building and refining software as a complete system.",
       support:
-        "I enjoy working across the entire process, from understanding a problem and designing its architecture to implementing, testing and refining the final system.",
+        "My interest gradually moved beyond writing code toward designing and building complete applications. Backend systems, APIs, databases and software architecture became an important part of how I approach engineering.",
     },
     {
-      name: "AI Engineering",
-      note: "Making language models useful through data, retrieval, APIs and evaluation.",
+      name: "Artificial Intelligence",
       support:
-        "I became fascinated not only by what language models could do, but by the engineering required to make them useful.",
+        "Artificial intelligence introduced a new dimension to that interest. I became fascinated by language models, retrieval systems and the engineering required to turn intelligent capabilities into useful applications.",
     },
   ],
 } as const;
@@ -62,11 +51,11 @@ export const aboutToolGroups: readonly AboutToolGroup[] = [
     tools: [
       {
         name: "C++",
-        description: "Programming for performance critical systems.",
+        description: "Systems programming and algorithmic problem solving.",
       },
       {
         name: "Python",
-        description: "Building AI applications, services and data workflows.",
+        description: "AI applications, services and data workflows.",
       },
     ],
   },
@@ -76,19 +65,19 @@ export const aboutToolGroups: readonly AboutToolGroup[] = [
     tools: [
       {
         name: "LangChain",
-        description: "Composing LLM applications with prompts, models and tools.",
+        description: "Composing LLM applications with models and tools.",
       },
       {
         name: "LangGraph",
-        description: "Building stateful LLM workflows that run across multiple steps.",
+        description: "Building stateful workflows across multiple steps.",
       },
       {
-        name: "Retrieval Augmented Generation",
+        name: "Retrieval-Augmented Generation",
         description: "Grounding answers in retrieved documents and data.",
       },
       {
-        name: "LLM Evaluation",
-        description: "Testing output quality, reliability and failure cases.",
+        name: "RAG Evaluation",
+        description: "Measuring answer quality and failure cases.",
       },
     ],
   },
@@ -98,17 +87,17 @@ export const aboutToolGroups: readonly AboutToolGroup[] = [
     tools: [
       {
         name: "FastAPI",
-        description: "Developing APIs for Python applications.",
+        description: "Building APIs for Python applications.",
       },
       {
         name: "PostgreSQL",
-        description: "Relational database design and data management.",
+        description: "Relational data design and storage.",
       },
     ],
   },
   {
     index: "04",
-    title: "Infrastructure and Workflow",
+    title: "Infrastructure",
     tools: [
       {
         name: "Docker",

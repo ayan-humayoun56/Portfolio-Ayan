@@ -61,6 +61,7 @@ export function AboutShell({ children }: AboutShellProps) {
 
       const cleanups: Array<() => void> = [];
       const splitMap = new Map<Element, SplitText>();
+      const instrument = root.querySelector<HTMLElement>("[data-instrument]");
 
       const context = gsap.context(() => {
         const splitTargets = Array.from(
@@ -92,7 +93,12 @@ export function AboutShell({ children }: AboutShellProps) {
         const figure = root.querySelector<HTMLElement>(
           "[data-instrument-figure]",
         );
-        const instrument = root.querySelector<SVGSVGElement>("[data-instrument]");
+        const divider = root.querySelector<HTMLElement>(
+          "[data-about-divider]",
+        );
+        const portrait = root.querySelector<HTMLElement>(
+          "[data-about-portrait]",
+        );
         const introWords = splits[0]?.words ?? [];
 
         const intro = gsap.timeline({
@@ -106,6 +112,24 @@ export function AboutShell({ children }: AboutShellProps) {
             { scaleX: 0, transformOrigin: "left center" },
             { scaleX: 1, duration: 0.7 },
             0,
+          );
+        }
+
+        if (divider) {
+          intro.fromTo(
+            divider,
+            { scaleX: 0, transformOrigin: "left center" },
+            { scaleX: 1, duration: 1 },
+            0.32,
+          );
+        }
+
+        if (instrument) {
+          intro.fromTo(
+            instrument,
+            { scale: 0.4, autoAlpha: 0, rotation: -35 },
+            { scale: 1, autoAlpha: 1, rotation: 0, duration: 0.85, ease: "back.out(1.5)" },
+            0.38,
           );
         }
 
@@ -161,89 +185,19 @@ export function AboutShell({ children }: AboutShellProps) {
         }
         intro.timeScale(mode === "quick" ? 1.45 : 1);
 
-        const instrumentLines = gsap.utils.toArray<SVGPathElement>(
-          "[data-instrument-line]",
-          root,
-        );
-        instrumentLines.forEach((line) => {
-          const length = line.getTotalLength();
-          gsap.set(line, {
-            strokeDasharray: length,
-            strokeDashoffset: length,
-          });
-        });
-
-        if (instrumentLines.length > 0 && figure) {
-          gsap.to(instrumentLines, {
-            strokeDashoffset: 0,
-            duration: 1.5,
-            stagger: 0.06,
-            ease: "power2.inOut",
-            scrollTrigger: {
-              trigger: figure,
-              start: "top 85%",
-              once: true,
-            },
-          });
-        }
-
-        const core = root.querySelector<SVGElement>("[data-instrument-core]");
-        const pulse = root.querySelector<SVGElement>("[data-instrument-pulse]");
-        if (core && figure) {
+        if (portrait) {
           gsap.fromTo(
-            core,
-            { strokeOpacity: 0.35 },
+            portrait,
+            { clipPath: "inset(0 0 100% 0)", scale: 1.02 },
             {
-              strokeOpacity: 0.85,
+              clipPath: "inset(0 0 0% 0)",
+              scale: 1,
               duration: 1.2,
-              repeat: -1,
-              yoyo: true,
-              ease: "sine.inOut",
+              ease: "power4.out",
               scrollTrigger: {
-                trigger: figure,
-                start: "top bottom",
-                end: "bottom top",
-                toggleActions: "play pause resume pause",
-              },
-            },
-          );
-        }
-        if (pulse && figure) {
-          gsap.fromTo(
-            pulse,
-            {
-              scale: 0.6,
-              autoAlpha: 0.35,
-              transformOrigin: "center center",
-            },
-            {
-              scale: 2.1,
-              autoAlpha: 0,
-              duration: 2.2,
-              repeat: -1,
-              ease: "power1.out",
-              scrollTrigger: {
-                trigger: figure,
-                start: "top bottom",
-                end: "bottom top",
-                toggleActions: "play pause resume pause",
-              },
-            },
-          );
-        }
-
-        if (instrument && figure) {
-          gsap.fromTo(
-            instrument,
-            { y: 16 },
-            {
-              y: -12,
-              ease: "none",
-              scrollTrigger: {
-                trigger: figure,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
+                trigger: portrait,
+                start: "top 82%",
+                once: true,
               },
             },
           );
@@ -382,6 +336,34 @@ export function AboutShell({ children }: AboutShellProps) {
       interactionCleanupRef.current = () => {
         cleanups.forEach((cleanup) => cleanup());
       };
+
+      if (instrument && finePointer) {
+        const xTo = gsap.quickTo(instrument, "x", { duration: 0.6, ease: "power3.out" });
+        const yTo = gsap.quickTo(instrument, "y", { duration: 0.6, ease: "power3.out" });
+        const onMove = (event: PointerEvent) => {
+          const rect = instrument.getBoundingClientRect();
+          const dx = event.clientX - (rect.left + rect.width / 2);
+          const dy = event.clientY - (rect.top + rect.height / 2);
+          const distance = Math.hypot(dx, dy);
+          if (distance < 180) {
+            xTo(dx * 0.16);
+            yTo(dy * 0.16);
+          } else {
+            xTo(0);
+            yTo(0);
+          }
+        };
+        const onLeave = () => {
+          gsap.to(instrument, { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1, 0.45)" });
+        };
+        window.addEventListener("pointermove", onMove);
+        instrument.addEventListener("pointerleave", onLeave);
+        cleanups.push(() => {
+          window.removeEventListener("pointermove", onMove);
+          instrument.removeEventListener("pointerleave", onLeave);
+          gsap.killTweensOf(instrument);
+        });
+      }
 
       const matchMedia = gsap.matchMedia(root);
       matchMediaRef.current = matchMedia;

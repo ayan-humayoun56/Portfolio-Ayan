@@ -29,8 +29,6 @@
   --accent-strong-dark: #b3a9bf;
   --accent-strong-light: #6a6275;
   --accent-strong: var(--accent-strong-dark);
-  --accent: #FF3B1F;
-  --accent-contrast: #0A0A0A;
 }
 
 [data-theme="dark"] {
@@ -40,6 +38,7 @@
   --text-secondary: var(--color-grey);
   --line: color-mix(in srgb, var(--color-white) 14%, transparent);
   --line-strong: color-mix(in srgb, var(--color-white) 32%, transparent);
+  --accent: var(--color-smoke);
   --accent-strong: var(--accent-strong-dark);
 }
 
@@ -50,6 +49,7 @@
   --text-secondary: #5e5d61;
   --line: color-mix(in srgb, var(--color-black) 12%, transparent);
   --line-strong: color-mix(in srgb, var(--color-black) 30%, transparent);
+  --accent: var(--color-smoke);
   --accent-strong: var(--accent-strong-light);
 }
 
@@ -86,8 +86,8 @@ body {
 }
 
 ::selection {
-  background-color: var(--accent);
-  color: var(--accent-contrast);
+  background-color: var(--color-white);
+  color: var(--color-black);
 }
 
 :focus-visible {
@@ -797,7 +797,7 @@ body {
   height: 10px;
   margin-top: -5px;
   border-radius: 50%;
-  background: var(--accent);
+  background: #fff;
   transform: scale(0);
 }
 .preloader-code-stack {
@@ -1257,7 +1257,7 @@ main#main {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent);
+  background: #fff;
   flex-shrink: 0;
 }
 .tx-label-mask { overflow: clip; display: inline-block; }

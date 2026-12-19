@@ -27,8 +27,8 @@ export function ToolkitSection() {
             </h2>
           </div>
           <p className={styles.toolkitSupport}>
-            A collection of languages, frameworks and technologies I use to build software,
-            develop AI applications and work across backend systems.
+            The technologies I use to explore ideas, build intelligent applications
+            and engineer software systems.
           </p>
         </header>
 

@@ -252,7 +252,7 @@
 .copyLink[data-copied="true"] .copyRoll span:first-child { transform: translateY(-120%); }
 .copyLink[data-copied="true"] .copyRoll span:last-child { transform: translateY(0); }
 .status { display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgba(10,10,10,.22); border-radius: 999px; padding: 9px 13px; font-family: var(--font-ibm-plex-mono), monospace; font-size: 10px; letter-spacing: .07em; text-transform: uppercase; }
-.statusDot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.statusDot { width: 7px; height: 7px; border-radius: 50%; background: #0a0a0a; }
 .localTime,
 .visitorTime { margin: -4px 0 0; color: rgba(10,10,10,.65); font-family: var(--font-ibm-plex-mono), monospace; font-size: 11px; letter-spacing: .04em; }
 .socialList { display: flex; flex-direction: column; gap: 12px; width: 100%; margin: 0; padding: 0; list-style: none; }

@@ -1,7 +1,7 @@
 .page {
   --about-rail: 84px;
   min-height: 100vh;
-  background-color: var(--color-black);
+  background: var(--color-black);
   color: var(--color-white);
 }
 
@@ -9,16 +9,15 @@
   width: 100%;
   max-width: calc(var(--container-max) + var(--about-rail));
   margin-inline: auto;
-  padding-inline: var(--gutter);
-  padding-left: calc(var(--about-rail) + var(--gutter));
+  padding-inline: calc(var(--gutter) + var(--about-rail)) var(--gutter);
 }
 
 .section {
   position: relative;
   min-height: 100svh;
-  padding-block: clamp(7rem, 14vh, 11rem) clamp(5rem, 10vh, 8rem);
+  padding-block: clamp(7.5rem, 12vh, 10.5rem) clamp(5.5rem, 10vh, 8.5rem);
   border-top: 1px solid var(--line);
-  background-color: var(--surface);
+  background: var(--surface);
   color: var(--text-primary);
 }
 
@@ -30,7 +29,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin: 0 0 clamp(2rem, 5vh, 4rem);
+  margin: 0 0 clamp(2.5rem, 6vh, 4.5rem);
   color: var(--accent-strong);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -43,17 +42,19 @@
   display: block;
   width: 36px;
   height: 1px;
-  background-color: currentColor;
+  background: currentColor;
   opacity: 0.55;
+  transform-origin: left center;
 }
 
 .display {
   margin: 0;
-  max-width: 12ch;
-  font-size: clamp(3.25rem, 8.5vw, 9rem);
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 8.2vw, 8.5rem);
   font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.055em;
+  line-height: 0.94;
+  letter-spacing: -0.06em;
 }
 
 .displayLine {
@@ -74,385 +75,242 @@
   letter-spacing: -0.05em;
 }
 
+.divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: clamp(88px, 11vw, 150px);
+  margin-top: clamp(2.5rem, 7vh, 5.5rem);
+}
+
+.dividerRule {
+  display: block;
+  width: 76%;
+  height: 1px;
+  background: var(--line-strong);
+  transform-origin: left center;
+}
+
+.instrument {
+  position: absolute;
+  right: 12%;
+  width: clamp(112px, 10vw, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  will-change: transform;
+}
+
+.instrument svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.instrumentFrame,
+.instrumentInner,
+.instrumentOrbit,
+.instrumentOrbitTilt,
+.instrumentCross {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.instrumentFrame {
+  opacity: 0.75;
+}
+
+.instrumentInner,
+.instrumentCross {
+  opacity: 0.28;
+}
+
+.instrumentOrbit {
+  stroke: var(--accent-strong);
+  opacity: 0.72;
+}
+
+.instrumentOrbitTilt {
+  stroke: var(--accent-strong);
+  opacity: 0.38;
+}
+
+.instrumentCore {
+  fill: var(--accent-strong);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 .introGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
-  align-items: center;
-  gap: clamp(2rem, 6vw, 6rem);
-  margin-top: clamp(3rem, 8vh, 6rem);
+  grid-template-columns: minmax(0, 0.85fr) minmax(320px, 1.15fr);
+  align-items: start;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  margin-top: clamp(2.5rem, 5vh, 4.5rem);
 }
 
 .narrative {
-  max-width: 54ch;
+  max-width: 58ch;
+  padding-top: clamp(0.5rem, 2vh, 1.5rem);
 }
 
 .paragraph {
   margin: 0 0 1.35rem;
   color: var(--text-secondary);
-  font-size: clamp(1.0625rem, 1.25vw, 1.2rem);
+  font-size: clamp(1.05rem, 1.25vw, 1.18rem);
   line-height: 1.65;
 }
 
 .paragraph:first-child {
   color: var(--text-primary);
-  font-size: clamp(1.3rem, 1.85vw, 1.65rem);
-  line-height: 1.35;
+  font-size: clamp(1.28rem, 1.75vw, 1.58rem);
+  line-height: 1.38;
 }
 
 .closing {
-  margin: clamp(1.5rem, 4vh, 2.5rem) 0 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line-strong);
+  margin: clamp(2.25rem, 5vh, 3.5rem) 0 0;
   color: var(--text-primary);
-  font-size: clamp(1.2rem, 1.75vw, 1.55rem);
-  line-height: 1.35;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.visual {
-  min-width: 0;
-  margin: 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line-strong);
-}
-
-.diagram {
-  display: block;
+.portrait {
   width: 100%;
-  height: auto;
-  overflow: visible;
-  color: var(--text-secondary);
+  margin: 0;
 }
 
-.diagram [data-instrument-parallax] {
-  transform-box: fill-box;
-  transform-origin: center center;
+.portraitReveal {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--surface-raised);
+  clip-path: inset(0 0 100% 0);
+  will-change: clip-path, transform;
 }
 
-.diagram [data-instrument-node] {
-  transform-box: fill-box;
-  transform-origin: center center;
+.portraitReveal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  filter: grayscale(1) contrast(0.98);
+  transform: scale(1.04);
+  will-change: transform;
+  transition: filter 500ms ease, transform 900ms var(--ease-out);
 }
 
-.diagramAnnotation {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center center;
-}
-
-.diagramFrame,
-.diagramBox {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1;
-}
-
-.diagramFrame {
-  opacity: 0.32;
-}
-
-.diagramGuide {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1;
-  stroke-dasharray: 2 7;
-  opacity: 0.35;
-}
-
-.diagramLine {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1;
-  opacity: 0.78;
-}
-
-.diagramAccent,
-.diagramCore {
-  fill: none;
-  stroke: var(--accent-strong);
-  stroke-width: 1.5;
-}
-
-.diagramBar {
-  fill: currentColor;
-  opacity: 0.5;
-}
-
-.diagramDot,
-.diagramPulse {
-  fill: var(--accent-strong);
-}
-
-.diagramPulse {
-  transform-box: fill-box;
-  transform-origin: center center;
-}
-
-.diagramLabel,
-.diagramLabelAccent {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 1.6px;
-}
-
-.diagramLabel {
-  fill: currentColor;
-  opacity: 0.86;
-}
-
-.diagramLabelAccent {
-  fill: var(--accent-strong);
-}
-
-.diagramAnnotation rect {
-  fill: var(--surface-raised);
-  stroke: var(--line-strong);
-  stroke-width: 1;
-}
-
-.diagramAnnotation text {
-  fill: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 1.2px;
+.portrait:hover .portraitReveal img {
+  filter: grayscale(0.82) contrast(0.98);
+  transform: scale(1);
 }
 
 .visualCaption {
-  margin: 1.25rem 0 0;
+  margin: 1rem 0 0;
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   line-height: 1.5;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
-.journeyStage {
-  display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-  gap: clamp(2rem, 6vw, 6rem);
-  margin-top: clamp(3rem, 8vh, 6rem);
-  align-items: start;
+.journeyRows {
+  margin-top: clamp(3.5rem, 8vh, 6.5rem);
 }
 
-.journeyAnchor {
-  min-width: 0;
-}
-
-.journeyAnchorTop {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.journeyLead {
-  max-width: 34ch;
-  margin: 0;
-  color: var(--text-primary);
-  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
-  line-height: 1.4;
-}
-
-.journeyCount {
-  flex: none;
-  margin: 0;
-  color: var(--accent-strong);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-}
-
-.journeyTrack {
+.journeyRow {
   position: relative;
-  width: 1px;
-  height: 72px;
-  margin: 2.5rem 0 1.5rem;
-  background-color: var(--line-strong);
-}
-
-.journeyTrack span {
-  position: absolute;
-  inset: 0;
-  background-color: var(--accent-strong);
-  transform: scaleY(0);
-  transform-origin: top center;
-}
-
-.journeyMarkers {
   display: grid;
-  gap: 0.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.journeyMarker {
-  display: flex;
-  align-items: baseline;
-  gap: 0.9rem;
-  min-height: 44px;
-  color: var(--text-secondary);
-  text-decoration: none;
-  opacity: 0.7;
-  transition: opacity 220ms ease, color 220ms ease;
-}
-
-.journeyMarker:hover,
-.journeyMarker:focus-visible,
-.journeyMarker.activeMarker,
-.journeyMarker[aria-current="step"] {
-  color: var(--text-primary);
-  opacity: 1;
-}
-
-.markerIndex {
-  min-width: 2ch;
-  color: var(--accent-strong);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-}
-
-.markerName {
-  font-size: clamp(0.95rem, 1.25vw, 1.1rem);
-  letter-spacing: -0.01em;
-}
-
-.journeyPanels {
-  display: grid;
-  gap: 2rem;
-  min-width: 0;
-}
-
-.journeyPanel {
-  min-width: 0;
-  padding-top: 1.5rem;
+  grid-template-columns: 58px minmax(220px, 0.9fr) minmax(280px, 1.1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  min-height: clamp(190px, 19vw, 260px);
+  padding-block: clamp(2.25rem, 4vw, 3.5rem);
   border-top: 1px solid var(--line-strong);
+  overflow: hidden;
 }
 
-.stageNote {
-  margin: 0 0 1rem;
+.journeyRow:last-child {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.rowNumber {
+  padding-top: 0.45rem;
   color: var(--accent-strong);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  line-height: 1.5;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  transition: transform 400ms var(--ease-out), opacity 400ms ease;
 }
 
-.stageTitle {
+.rowTitle {
   margin: 0;
-  color: var(--text-primary);
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(2.25rem, 4.4vw, 5rem);
   font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.045em;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  transition: transform 500ms var(--ease-out), opacity 400ms ease;
 }
 
-.stageSupport {
-  max-width: 46ch;
-  margin: 1rem 0 0;
+.rowSupport {
+  max-width: 48ch;
+  margin: 0.25rem 0 0;
   color: var(--text-secondary);
-  font-size: clamp(1rem, 1.2vw, 1.15rem);
-  line-height: 1.6;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.65;
+  transition: transform 500ms var(--ease-out), opacity 400ms ease;
 }
 
-.stageGlyph {
-  display: block;
-  width: min(100%, 420px);
-  height: auto;
-  margin-top: clamp(1.5rem, 4vh, 3rem);
-  color: var(--text-secondary);
-  overflow: visible;
-}
-
-.stageGlyphFrame {
-  fill: none;
-  stroke: var(--line-strong);
-  stroke-width: 1;
-}
-
-.stageGlyphLine {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.25;
-}
-
-.stageGlyphAccent {
-  fill: none;
-  stroke: var(--accent-strong);
-  stroke-width: 1.5;
-}
-
-.stageGlyphNode {
-  fill: var(--accent-strong);
-}
-
-.journeyStage[data-journey-enhanced="true"] {
-  min-height: 260vh;
-}
-
-.journeyStage[data-journey-enhanced="true"] .journeyAnchor,
-.journeyStage[data-journey-enhanced="true"] .journeyPanels {
-  position: sticky;
-  top: calc(var(--nav-height) + 2rem);
-  height: calc(100vh - var(--nav-height) - 5rem);
-  align-self: start;
-}
-
-.journeyStage[data-journey-enhanced="true"] .journeyPanels {
-  display: block;
-}
-
-.journeyStage[data-journey-enhanced="true"] .journeyPanel {
+.rowMarker {
   position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: 0;
-  border-top: 0;
+  right: 0;
+  bottom: -1px;
+  width: 0;
+  height: 2px;
+  background: var(--accent-strong);
+  transition: width 500ms var(--ease-out);
 }
 
-.journeyStage[data-journey-enhanced="true"] .stageGlyph {
-  margin-top: clamp(1.25rem, 3vh, 2rem);
+.journeyRow:hover .rowNumber,
+.journeyRow:focus-within .rowNumber {
+  transform: translateX(7px);
 }
 
-.journeyStory {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem clamp(2rem, 5vw, 5rem);
-  max-width: 78ch;
-  margin-top: clamp(4rem, 10vh, 8rem);
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line-strong);
+.journeyRow:hover .rowTitle,
+.journeyRow:focus-within .rowTitle {
+  transform: translateX(10px);
+  opacity: 0.82;
 }
 
-.journeyParagraph {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: clamp(1.0625rem, 1.25vw, 1.2rem);
-  line-height: 1.7;
+.journeyRow:hover .rowSupport,
+.journeyRow:focus-within .rowSupport {
+  transform: translateX(4px);
 }
 
-.journeyParagraph:first-child {
-  color: var(--text-primary);
-  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
-  line-height: 1.4;
+.journeyRow:hover .rowMarker,
+.journeyRow:focus-within .rowMarker {
+  width: 42%;
 }
 
 .toolkitHead {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(280px, 1.15fr);
   align-items: end;
   gap: clamp(2rem, 5vw, 5rem);
 }
 
 .toolkitSupport {
   max-width: 48ch;
-  margin: 0;
+  margin: 0 0 0.5rem;
   color: var(--text-secondary);
-  font-size: clamp(1.0625rem, 1.25vw, 1.2rem);
+  font-size: clamp(1.05rem, 1.25vw, 1.18rem);
   line-height: 1.65;
 }
 
@@ -460,7 +318,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: clamp(2rem, 5vw, 5rem);
-  margin-top: clamp(3rem, 8vh, 6rem);
+  margin-top: clamp(3.5rem, 8vh, 6.5rem);
 }
 
 .group {
@@ -471,7 +329,8 @@
   display: block;
   width: 100%;
   height: 1px;
-  background-color: var(--line-strong);
+  background: var(--line-strong);
+  transform-origin: left center;
 }
 
 .groupTitle {
@@ -488,9 +347,11 @@
 }
 
 .tool {
+  position: relative;
   padding-block: 0.9rem;
   border-bottom: 1px solid var(--line);
   outline-offset: 4px;
+  transition: padding-left 350ms var(--ease-out);
 }
 
 .tool:last-child {
@@ -500,43 +361,36 @@
 .toolName {
   display: block;
   color: var(--text-primary);
-  font-size: clamp(1.2rem, 2.35vw, 2.3rem);
+  font-size: clamp(1.35rem, 2.5vw, 2.55rem);
   font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
   overflow-wrap: anywhere;
-  transition: color 260ms ease;
+  transition: color 260ms ease, transform 350ms var(--ease-out);
 }
 
 .toolDescription {
+  max-height: 0;
   max-width: 46ch;
-  margin: 0.4rem 0 0;
+  margin: 0;
   color: var(--text-secondary);
   font-size: 0.9375rem;
   line-height: 1.55;
-  opacity: 0.85;
-  transition: opacity 260ms ease;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 400ms var(--ease-out), margin-top 400ms var(--ease-out), opacity 260ms ease;
 }
 
-@media (hover: hover) {
-  .diagram [data-instrument-node] {
-    cursor: crosshair;
-  }
-
-  .tool:hover .toolName {
-    color: var(--accent-strong);
-  }
-
-  .tool:hover .toolDescription {
-    opacity: 1;
-  }
-}
-
+.tool:hover .toolName,
 .tool:focus-visible .toolName {
   color: var(--accent-strong);
+  transform: translateX(8px);
 }
 
+.tool:hover .toolDescription,
 .tool:focus-visible .toolDescription {
+  max-height: 5rem;
+  margin-top: 0.45rem;
   opacity: 1;
 }
 
@@ -564,13 +418,13 @@
   bottom: 18px;
   left: 3px;
   width: 1px;
-  background-color: color-mix(in srgb, var(--rail-color) 28%, transparent);
+  background: color-mix(in srgb, var(--rail-color) 28%, transparent);
 }
 
 .fill {
   position: absolute;
   inset: 0;
-  background-color: var(--rail-color);
+  background: var(--rail-color);
   transform: scaleY(var(--rail-progress, 0));
   transform-origin: top center;
 }
@@ -593,13 +447,14 @@
   height: 8px;
   flex: none;
   border: 1px solid var(--rail-color);
-  background-color: var(--rail-bg);
-  transition: background-color 260ms ease, transform 260ms ease;
+  border-radius: 50%;
+  background: var(--rail-bg);
+  transition: background 260ms ease, transform 260ms ease;
 }
 
 .node.active .dot,
 .node[aria-current="step"] .dot {
-  background-color: var(--rail-color);
+  background: var(--rail-color);
   transform: scale(1.25);
 }
 
@@ -623,109 +478,123 @@
 }
 
 @media (max-width: 1024px) {
-  .toolkitHead {
-    grid-template-columns: 1fr;
-    align-items: start;
+  .container {
+    padding-left: calc(var(--gutter) + 60px);
   }
 
   .display {
-    font-size: clamp(3rem, 9vw, 6rem);
+    font-size: clamp(3.25rem, 9vw, 6.5rem);
+  }
+
+  .introGrid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(300px, 1.1fr);
   }
 }
 
 @media (max-width: 900px) {
+  .container {
+    padding-inline: var(--gutter);
+  }
+
   .introGrid,
-  .groups,
-  .journeyStory {
+  .toolkitHead {
     grid-template-columns: 1fr;
   }
 
   .introGrid {
-    row-gap: clamp(2.5rem, 7vh, 5rem);
+    row-gap: 3.5rem;
   }
 
-  .visual {
+  .portrait {
     max-width: 560px;
   }
 
-  .journeyStage {
+  .journeyRow {
+    grid-template-columns: 48px minmax(220px, 0.8fr) minmax(260px, 1.2fr);
+  }
+
+  .groups {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 767px) {
   .page {
-    padding-bottom: 70px;
-  }
-
-  .container {
-    max-width: var(--container-max);
-    padding-left: var(--gutter);
+    padding-bottom: 66px;
   }
 
   .section {
     min-height: auto;
-    padding-block: clamp(6rem, 14vh, 8rem) clamp(4rem, 10vh, 6rem);
+    padding-block: 6.5rem 5.5rem;
+  }
+
+  .eyebrow {
+    margin-bottom: 2.25rem;
   }
 
   .display {
-    font-size: clamp(2.75rem, 12vw, 5rem);
+    max-width: 11ch;
+    font-size: clamp(2.75rem, 12.5vw, 4.75rem);
   }
 
   .sectionTitle {
     font-size: clamp(2.5rem, 11vw, 4.5rem);
   }
 
-  .journeyStage,
-  .journeyStage[data-journey-enhanced="true"] {
+  .divider {
+    height: 96px;
+    margin-top: 2.25rem;
+  }
+
+  .dividerRule {
+    width: 82%;
+  }
+
+  .instrument {
+    right: 2%;
+    width: 104px;
+  }
+
+  .introGrid {
+    margin-top: 2.25rem;
+  }
+
+  .portrait {
+    max-width: none;
+  }
+
+  .portraitReveal {
+    aspect-ratio: 4 / 5;
+  }
+
+  .journeyRow {
+    grid-template-columns: 42px 1fr;
+    gap: 1rem;
     min-height: 0;
-    gap: 2.5rem;
+    padding-block: 2.25rem;
   }
 
-  .journeyAnchor,
-  .journeyPanels,
-  .journeyStage[data-journey-enhanced="true"] .journeyAnchor,
-  .journeyStage[data-journey-enhanced="true"] .journeyPanels {
-    position: static;
-    height: auto;
+  .rowTitle {
+    font-size: clamp(2.15rem, 10vw, 3.25rem);
   }
 
-  .journeyPanels,
-  .journeyStage[data-journey-enhanced="true"] .journeyPanels {
-    display: grid;
-    gap: 2.5rem;
+  .rowSupport {
+    grid-column: 2;
+    margin-top: 0.25rem;
   }
 
-  .journeyPanel,
-  .journeyStage[data-journey-enhanced="true"] .journeyPanel {
-    position: static;
-    display: block;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line-strong);
+  .toolkitSupport {
+    margin-top: 2rem;
   }
 
-  .journeyTrack {
-    height: 48px;
-    margin-block: 1.5rem 1rem;
+  .groups {
+    margin-top: 3.5rem;
   }
 
-  .journeyMarkers {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-
-  .journeyMarker {
-    flex-direction: column;
-    gap: 0.2rem;
-    min-height: 48px;
-  }
-
-  .markerName {
-    font-size: 0.8125rem;
-  }
-
-  .stageGlyph {
-    width: min(100%, 360px);
+  .toolDescription {
+    max-height: 5rem;
+    margin-top: 0.45rem;
+    opacity: 0.82;
   }
 
   .rail {
@@ -735,7 +604,7 @@
     width: 100%;
     height: 66px;
     padding-bottom: env(safe-area-inset-bottom);
-    background-color: var(--rail-bg);
+    background: var(--rail-bg);
     border-top: 1px solid color-mix(in srgb, var(--rail-color) 20%, transparent);
     transform: none;
   }
@@ -764,6 +633,11 @@
     transform: translateX(-50%);
   }
 
+  .dot {
+    width: 7px;
+    height: 7px;
+  }
+
   .label {
     font-size: 0.625rem;
     letter-spacing: 0.06em;
@@ -771,25 +645,13 @@
   }
 }
 
-@media (max-width: 420px) {
-  .journeyAnchorTop {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .markerName {
-    font-size: 0.75rem;
-  }
-
-  .stageTitle {
-    font-size: clamp(1.75rem, 10vw, 2.5rem);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .dot,
-  .label,
-  .journeyMarker,
+  .portraitReveal,
+  .portraitReveal img,
+  .rowNumber,
+  .rowTitle,
+  .rowSupport,
+  .rowMarker,
   .toolName,
   .toolDescription {
     transition: none;

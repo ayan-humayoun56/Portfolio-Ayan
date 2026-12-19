@@ -47,8 +47,8 @@
   height: clamp(80px, 5vw, 96px);
   place-items: center;
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--color-white);
+  color: var(--color-charcoal);
   font-family: var(--font-inter), Inter, sans-serif;
   font-size: 16px;
   transform: translate(-50%, -50%) scale(0);
