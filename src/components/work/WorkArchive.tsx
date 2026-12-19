@@ -24,27 +24,70 @@ export function WorkArchive() {
   const rootRef = useRef<HTMLElement>(null);
   const [filter, setFilter] = useState<Filter>("all");
   const [view, setView] = useState<View>("list");
+  const [activeSlug, setActiveSlug] = useState<string | null>(null);
 
   const onReady = useCallback((mode: "full" | "quick") => {
     const root = rootRef.current;
     if (!root) return;
     const ctx = gsap.context(() => {
-      const targets = root.querySelectorAll<HTMLElement>("[data-archive-reveal]");
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const targets = root.querySelectorAll<HTMLElement>("[data-archive-reveal]");
         gsap.set(targets, { autoAlpha: 1, clearProps: "all" });
         return;
       }
-      gsap.fromTo(
-        targets,
-        { autoAlpha: mode === "quick" ? 0.4 : 0, y: mode === "quick" ? 12 : 16 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: mode === "quick" ? 0.4 : 0.7,
-          stagger: mode === "quick" ? 0 : 0.06,
-          ease: "power3.out",
-          clearProps: "transform,willChange",
-        },
+
+      if (mode === "quick") {
+        gsap.fromTo(
+          root.querySelectorAll<HTMLElement>("[data-archive-reveal]"),
+          { autoAlpha: 0.4, y: 12 },
+          { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out", clearProps: "transform,willChange" },
+        );
+        return;
+      }
+
+      const headingLines = root.querySelectorAll<HTMLElement>(`.${styles.lineInner}`);
+      const controls = root.querySelector<HTMLElement>(`.${styles.controls}`);
+      const header = root.querySelector<HTMLElement>(`.${styles.tableHeader}`);
+      const hairlines = root.querySelectorAll<HTMLElement>(`[data-work-rule]`);
+      const rows = root.querySelectorAll<HTMLElement>(`.${styles.rowLink}`);
+      const archive = root.querySelector<HTMLElement>(`.${styles.archiveAction}`);
+      const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      timeline.fromTo(
+        headingLines,
+        { yPercent: 110 },
+        { yPercent: 0, duration: 0.9, stagger: 0.08, ease: "power4.out" },
+        0,
+      );
+      timeline.fromTo(
+        controls,
+        { autoAlpha: 0, y: 20 },
+        { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.05, ease: "power3.out", clearProps: "transform,willChange" },
+        0.25,
+      );
+      timeline.fromTo(
+        header,
+        { autoAlpha: 0 },
+        { autoAlpha: 1, duration: 0.45, ease: "power2.out", clearProps: "opacity" },
+        0.4,
+      );
+      timeline.fromTo(
+        hairlines,
+        { scaleX: 0, transformOrigin: "left center" },
+        { scaleX: 1, duration: 0.9, stagger: 0.06, ease: "power3.inOut", clearProps: "transform" },
+        0.42,
+      );
+      timeline.fromTo(
+        rows,
+        { autoAlpha: 0, y: 24 },
+        { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.06, ease: "power3.out", clearProps: "transform,willChange" },
+        0.48,
+      );
+      timeline.fromTo(
+        archive,
+        { autoAlpha: 0, y: 16 },
+        { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out", clearProps: "transform,willChange" },
+        0.85,
       );
     }, root);
     return () => ctx.revert();
@@ -136,13 +179,30 @@ export function WorkArchive() {
 
         <div className={styles.archiveWrapper} data-archive-reveal>
           {view === "list" ? (
-            <ul className={styles.rows} aria-label="Projects">
+            <ul
+              className={styles.rows}
+              aria-label="Projects"
+              onPointerLeave={() => setActiveSlug(null)}
+              onBlurCapture={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                  setActiveSlug(null);
+                }
+              }}
+            >
               {visibleProjects.map((project) => (
-                <li className={styles.rowItem} key={project.slug} data-work-row={project.slug}>
+                <li
+                  className={styles.rowItem}
+                  key={project.slug}
+                  data-work-row={project.slug}
+                  data-active={activeSlug === project.slug}
+                >
+                  <span className={styles.rowRule} data-work-rule="" aria-hidden="true" />
                   <TransitionLink
                     className={styles.rowLink}
                     href={`/work/${project.slug}`}
                     label={project.title}
+                    onPointerEnter={() => setActiveSlug(project.slug)}
+                    onFocus={() => setActiveSlug(project.slug)}
                   >
                     <span className={styles.projectTitle}>{project.title}</span>
                     <span className={styles.context}>{project.context}</span>

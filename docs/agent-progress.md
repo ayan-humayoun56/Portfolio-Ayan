@@ -7,6 +7,12 @@
 - Replaced the `/work` placeholder with the static editorial heading, filter pills, list/grid controls, table header, data-driven project rows, and GitHub archive pill.
 - Updated `/work` metadata to the selected-project description specified for the archive.
 
+## Work archive — step 2: row hover and page intro
+
+- Added active-row pointer and keyboard focus state with the specified text fade and 14px title/right-column shifts.
+- Added the full and quick page-introduction timelines: masked heading lines, controls rise, table reveal, rule draws, row stagger, and archive-pill entrance.
+- Kept reduced-motion visitors in a static, immediately readable state.
+
 Git metadata is unavailable in this workspace: `.git` is an empty, read-only directory. `git status`, `git diff --stat`, branch creation, and commits cannot run here. The source changes remain reviewable in the working tree.
 
 ## Parts A and B — transitions and intro flow
